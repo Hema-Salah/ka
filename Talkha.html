@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مركز طلخا - كيان شباب بحري | Kayan Shabab Bahary – Talkha Center</title>
+    <!-- Bootstrap RTL -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts - Cairo (Arabic) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Lottie Files -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+    <style>
+        :root {
+            --primary-blue: #0056b3;
+            --dark-blue: #003366;
+            --light-blue: #007bff;
+            --silver-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            --glass-effect: rgba(255, 255, 255, 0.1);
+            --text-dark: #333;
+            --text-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Header & Navbar */
+        .navbar {
+            background: rgba(0, 86, 179, 0.9);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            padding: 15px 0;
+        }
+
+        .navbar.scrolled {
+            background: rgba(0, 86, 179, 0.95);
+            padding: 10px 0;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .navbar-brand img {
+            height: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled .navbar-brand img {
+            height: 40px;
+        }
+
+        .nav-link {
+            color: white !important;
+            font-weight: 600;
+            margin: 0 8px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #ffc107 !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: #ffc107;
+            bottom: 0;
+            right: 0;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .navbar-toggler {
+            border: none;
+            color: white;
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://i.postimg.cc/3J5dZwkv/Untitled-design.png') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero-logo {
+            height: 100px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            line-height: 1.6;
+            min-height: 120px;
+        }
+
+        .typing-text {
+            display: inline-block;
+            overflow: hidden;
+            border-right: 2px solid white;
+            white-space: nowrap;
+            margin: 0 auto;
+            animation: typing 4s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: white }
+        }
+
+        .hero-buttons .btn {
+            margin: 0 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--dark-blue);
+            border-color: var(--dark-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline-light:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Particles Background */
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* Section Dividers - Thicker and more prominent */
+        .section-divider {
+            height: 8px;
+            background: linear-gradient(90deg, transparent, var(--primary-blue), transparent);
+            margin: 0 auto;
+            width: 80%;
+            max-width: 800px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Quote Section with Border */
+        .quote-section {
+            background: var(--primary-blue);
+            color: white;
+            padding: 60px 0;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            margin: 60px 20px 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .quote-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .quote-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 200px;
+            height: 200px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="rgba(255,255,255,0.1)"><path d="M30,15 Q50,0 70,15 T90,30 Q100,50 90,70 T70,90 Q50,100 30,90 T10,70 Q0,50 10,30 T30,15"></path></svg>') no-repeat;
+            background-size: contain;
+        }
+
+        .quote-section::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="rgba(255,255,255,0.1)"><path d="M70,85 Q50,100 30,85 T10,70 Q0,50 10,30 T30,15 Q50,0 70,15 T90,30 Q100,50 90,70 T70,85"></path></svg>') no-repeat;
+            background-size: contain;
+        }
+
+        .quote-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+
+        .quote-author {
+            font-size: 1.2rem;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+
+        /* Leaders Section - Adjusted spacing */
+        .leaders-section {
+            padding: 80px 0 100px;
+            background: white;
+        }
+
+        .leaders-title-wrapper {
+            text-align: center;
+            margin: 30px 0 40px;
+            position: relative;
+        }
+
+        .leaders-floating-title {
+            font-size: 3.3rem;
+            color: var(--primary-blue);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            animation: bounce 2s infinite;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .leaders-subtitle {
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 1.7;
+            margin: 20px auto 40px;
+            max-width: 800px;
+            color: #444;
+            position: relative;
+            animation: bounce 2s infinite;
+        }
+
+        .leader-card {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            margin-bottom: 40px;
+            perspective: 1000px;
+        }
+
+        .leader-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-radius: 15px;
+        }
+
+        .leader-card:hover .leader-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .leader-card-front, .leader-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .leader-card-front {
+            background-color: #f8f9fa;
+            color: black;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .leader-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            background-color: #ddd;
+        }
+
+        .leader-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+        }
+
+        .leader-position {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .leader-social {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .leader-social a {
+            color: var(--primary-blue);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .leader-social a:hover {
+            color: var(--dark-blue);
+            transform: translateY(-3px);
+        }
+
+        .leader-card-back {
+            background: var(--primary-blue);
+            color: white;
+            transform: rotateY(180deg);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .leader-bio {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .leader-quote {
+            font-style: italic;
+            position: relative;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+
+        .leader-quote::before {
+            content: '"';
+            font-size: 3rem;
+            position: absolute;
+            top: -20px;
+            right: 10px;
+            opacity: 0.2;
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 100px 0;
+            background: var(--silver-gradient);
+        }
+
+        .gallery-title-wrapper {
+            text-align: center;
+            margin: 60px 0 40px;
+            position: relative;
+        }
+
+        .gallery-floating-title {
+            font-size: 3.4rem;
+            color: var(--primary-blue);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            animation: bounce 2s infinite;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .gallery-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.7;
+            margin: 25px auto 40px;
+            max-width: 800px;
+            color: #444;
+            position: relative;
+        }
+
+        .gallery-filter {
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-category {
+            color: #ffc107;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+
+        .gallery-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+
+        /* About Us Section */
+        .about-section {
+            padding: 100px 0;
+            background-color: white;
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 4px;
+            background: var(--primary-blue);
+            bottom: -10px;
+            right: 0;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .vision-mission {
+            background: var(--silver-gradient);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .vision-mission h3 {
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .vision-mission ul {
+            padding-right: 20px;
+        }
+
+        .vision-mission li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+
+        .vision-mission li::before {
+            content: '•';
+            color: var(--primary-blue);
+            font-weight: bold;
+            display: inline-block;
+            width: 1em;
+            margin-right: -1em;
+        }
+
+        .feature-cards {
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border: 1px solid var(--primary-blue);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 86, 179, 0.2);
+            border-color: rgba(0, 86, 179, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+        }
+
+        /* Courses Section */
+        .courses-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--primary-blue);
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 86, 179, 0.1);
+            border-color: rgba(0, 86, 179, 0.2);
+        }
+
+        .course-header {
+            height: 150px;
+            background: var(--primary-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-icon {
+            font-size: 4rem;
+            color: rgba(255, 255, 255, 0.2);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .course-title {
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .course-body {
+            padding: 25px;
+        }
+
+        .course-description {
+            color: #555;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .course-details {
+            margin-bottom: 20px;
+        }
+
+        .course-detail {
+            display: flex;
+            margin-bottom: 10px;
+        }
+
+        .course-detail i {
+            color: var(--primary-blue);
+            margin-left: 10px;
+            margin-top: 3px;
+        }
+
+        .coming-soon-badge {
+            background: #ffc107;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Statistics Section */
+        .statistics-section {
+            padding: 100px 0;
+            background: var(--silver-gradient);
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid var(--primary-blue);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 86, 179, 0.2);
+        }
+
+        .stat-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .stat-title {
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        /* Landmarks Section */
+        .landmarks-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .landmark-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 30px;
+            height: 100%;
+            border: 1px solid var(--primary-blue);
+        }
+
+        .landmark-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 86, 179, 0.2);
+        }
+
+        .landmark-img {
+            height: 200px;
+            background-color: #eee;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .landmark-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(0, 86, 179, 0.8), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+        }
+
+        .landmark-title {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .landmark-body {
+            padding: 25px;
+        }
+
+        .landmark-description {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        /* Join Us Section */
+        .join-section {
+            padding: 100px 0;
+            background: var(--silver-gradient);
+        }
+
+        .join-form {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-title {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-control {
+            height: 50px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 0.25rem rgba(0, 86, 179, 0.25);
+        }
+
+        textarea.form-control {
+            height: 120px;
+            resize: none;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .submit-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: block;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: var(--dark-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .contact-info {
+            background: var(--silver-gradient);
+            border-radius: 15px;
+            padding: 40px;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .contact-title {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+        }
+
+        .contact-detail {
+            margin-bottom: 25px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            margin-left: 15px;
+            margin-top: 5px;
+        }
+
+        .contact-text h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .contact-text p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .contact-btn {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-weight: 600;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            margin-top: 10px;
+            text-decoration: none;
+        }
+
+        .contact-btn i {
+            margin-right: 8px;
+        }
+
+        .contact-btn:hover {
+            background: var(--dark-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--dark-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--primary-blue);
+            color: white;
+            padding: 80px 0 30px;
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: white;
+            border-radius: 0 0 50% 50%/0 0 100% 100%;
+            transform: scaleX(1.5);
+        }
+
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 20px;
+        }
+
+        .footer-about {
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+
+        .footer-links h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-links h3::after {
+            content: '';
+            position: absolute;
+            width: 50%;
+            height: 3px;
+            background: white;
+            bottom: -8px;
+            right: 0;
+            border-radius: 2px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(-5px);
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-social a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social a:hover {
+            background: white;
+            color: var(--primary-blue);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .scroll-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--dark-blue);
+            transform: translateY(-3px);
+        }
+
+        /* Animation Classes */
+        [data-aos="fade-up"] {
+            transform: translateY(50px);
+            opacity: 0;
+            transition-property: transform, opacity;
+        }
+
+        [data-aos="fade-up"].aos-animate {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        [data-aos="fade-left"] {
+            transform: translateX(50px);
+            opacity: 0;
+            transition-property: transform, opacity;
+        }
+
+        [data-aos="fade-left"].aos-animate {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        [data-aos="fade-right"] {
+            transform: translateX(-50px);
+            opacity: 0;
+            transition-property: transform, opacity;
+        }
+
+        [data-aos="fade-right"].aos-animate {
+            transform: translateX(0);
+            opacity: 1;
+        }
+
+        [data-aos="zoom-in"] {
+            transform: scale(0.8);
+            opacity: 0;
+            transition-property: transform, opacity;
+        }
+
+        [data-aos="zoom-in"].aos-animate {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        /* Custom Animated Titles */
+        .animated-title-wrapper {
+            text-align: center;
+            margin: 50px 0;
+            position: relative;
+        }
+
+        .floating-title {
+            font-size: 3.5rem;
+            color: var(--primary-blue);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            animation: bounce 2s infinite;
+            transition: all 0.3s ease;
+        }
+
+        .floating-title:hover {
+            transform: translateY(-5px);
+            text-shadow: 0 5px 15px rgba(0, 86, 179, 0.3);
+        }
+
+        .title-underline {
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(0, 86, 179, 0.3);
+            border-radius: 2px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; width: 100%; }
+            50% { opacity: 1; width: 80%; }
+        }
+
+        /* About Content */
+        .about-content p {
+            font-size: 1.3rem;
+            font-weight: bold;
+            line-height: 1.8;
+        }
+
+        /* Committees Title */
+        .committees-title-wrapper {
+            text-align: center;
+            margin: 40px 0 30px;
+            position: relative;
+        }
+
+        .committees-floating-title {
+            font-size: 3.2rem;
+            color: var(--primary-blue);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        .committees-subtitle {
+            font-size: 1.4rem;
+            font-weight: 600;
+            line-height: 1.7;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        /* Contact Title */
+        .contact-title-wrapper {
+            text-align: center;
+            margin: 60px 0 50px;
+            position: relative;
+        }
+
+        .contact-floating-title {
+            font-size: 3.4rem;
+            color: var(--primary-blue);
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+            animation: bounce 3s infinite;
+            text-shadow: 0 2px 10px rgba(0, 86, 179, 0.2);
+        }
+
+        .contact-subtitle {
+            font-size: 1.5rem;
+            font-weight: 600;
+            line-height: 1.8;
+            margin: 25px auto 40px;
+            max-width: 800px;
+            color: #555;
+            position: relative;
+        }
+
+        /* Contact Icons Effect */
+        .contact-icon {
+            transition: all 0.5s ease;
+        }
+
+        .contact-detail:hover .contact-icon {
+            transform: rotate(15deg) scale(1.2);
+            color: #007bff;
+        }
+
+        /* Statistics Section - Centered Cards */
+        .statistics-section .row {
+            justify-content: center;
+        }
+
+        /* Centers Section - Centered Cards */
+        .centers-section .row {
+            justify-content: center;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1199.98px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 991.98px) {
+            .navbar {
+                padding: 10px 0;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .quote-text {
+                font-size: 2rem;
+            }
+            
+            .leader-card {
+                height: 320px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons .btn {
+                padding: 10px 20px;
+                margin-bottom: 10px;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .quote-text {
+                font-size: 1.7rem;
+            }
+            
+            .leader-card {
+                height: 300px;
+            }
+            
+            .join-form {
+                padding: 30px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .hero-logo {
+                height: 80px;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+            }
+            
+            .quote-text {
+                font-size: 1.5rem;
+            }
+            
+            .leader-card {
+                height: 280px;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-info {
+                padding: 30px 20px;
+            }
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <img src="https://i.supaimg.com/29ffa12d-3bc4-4b8a-ab26-603ffb2cb97c.png" alt="Kayan Shabab Bahary Logo">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">الرئيسية</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">من نحن</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#leaders">قادة المركز</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#gallery">المعرض</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#courses">الكورسات</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#statistics">إحصائيات المركز</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#landmarks">معالم طلخا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#join">انضم إلينا</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">تواصل معنا</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div id="particles-js"></div>
+        <div class="hero-content" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="hero-title" style="font-size: 2.5rem;">مركز طلخا - كيان شباب بحري</h1>
+            <p class="hero-subtitle">
+                <span class="typing-text" id="typing-text">مدينة العلم والعلماء وقلب النشاط الشبابي في الدقهلية</span>
+            </p>
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-primary">تعرف علينا</a>
+                <a href="#join" class="btn btn-outline-light">انضم إلينا</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <div class="animated-title-wrapper">
+                <h2 class="floating-title">
+                    من نحن
+                    <span class="title-underline"></span>
+                </h2>
+            </div>
+
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="about-content">
+                        <p>مركز طلخا هو القلب النابض لكيان شباب بحري في محافظة الدقهلية. نحن مجموعة من الشباب الطموح الذي يعمل على تمكين أبناء المدينة وتنمية مهاراتهم القيادية والإبداعية.</p>
+                        <p>نهدف إلى خلق بيئة داعمة للشباب تمكنهم من اكتشاف قدراتهم وتطوير مهاراتهم، وإعداد جيل قادر على قيادة التغيير الإيجابي في مجتمعهم.</p>
+                        <p>من خلال برامجنا وأنشطتنا المتنوعة، نسعى لبناء مجتمع شبابي متكامل يشارك بفعالية في تنمية المدينة وخدمة أهله.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <lottie-player src="https://assets5.lottiefiles.com/packages/lf20_iv4dsx3q.json" background="transparent" speed="1" style="width: 100%; height: 400px;" loop autoplay></lottie-player>
+                </div>
+            </div>
+            
+            <div class="vision-mission mt-5" data-aos="fade-up">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h3>رؤيتنا</h3>
+                        <ul>
+                            <li>خلق جيل من الشباب الواعي القادر على قيادة التغيير في طلخا</li>
+                            <li>بناء مجتمع شبابي متماسك ومبدع في المدينة</li>
+                            <li>أن نكون المركز الشبابي الرائد في المنطقة</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h3>رسالتنا</h3>
+                        <ul>
+                            <li>تمكين شباب طلخا وتنمية مهاراتهم القيادية</li>
+                            <li>اكتشاف وتطوير المواهب الشبابية في المركز</li>
+                            <li>تعزيز قيم العمل التطوعي والمسؤولية المجتمعية</li>
+                            <li>بناء شراكات فاعلة مع مؤسسات المجتمع المحلي</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="feature-cards">
+                <div class="row">
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <h3>مجتمع شبابي</h3>
+                            <p>نحن عائلة واحدة نعمل معًا لتحقيق أهدافنا المشتركة وندعم بعضنا البعض في رحلة التطوير والنمو.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <h3>إبداع وابتكار</h3>
+                            <p>نشجع التفكير الإبداعي ونقدم مساحة للشباب لتجربة أفكارهم الجديدة وتنفيذ مشاريعهم المبتكرة.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>تطوير مستمر</h3>
+                            <p>نقدم ورش عمل ودورات تدريبية مستمرة لتنمية مهارات الشباب في مختلف المجالات.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="quote-section mt-5" id="quote-section">
+            <div class="container text-center">
+                <p class="quote-text" data-aos="zoom-in">"طلخا مدينة العلم والعلماء.. ومستقبلها بيد أبنائها"</p>
+                <p class="quote-author" data-aos="fade-up" data-aos-delay="300">- شعار مركز طلخا</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Leaders Section -->
+    <section id="leaders" class="leaders-section">
+        <div class="container">
+            <div class="leaders-title-wrapper" data-aos="fade-down">
+                <h2 class="leaders-floating-title">
+                    قادة المركز
+                </h2>
+                <p class="leaders-subtitle">
+                    تعرف على فريق العمل الذي يقود مركز طلخا نحو تحقيق أهدافه
+                </p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/17.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">ميس / مي السيد</h3>
+                                <p class="leader-position">منسق مركز طلخا</p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يقود العمل داخل الكيان برؤية شاملة تجمع بين الحكمة والحزم، ويعمل على توجيه جميع اللجان نحو تحقيق رسالة الكيان وأهدافه الكبرى.</p>
+                                <p class="leader-quote">"القيادة ليست موقعًا... بل تأثير إيجابي يُحدث فرقًا في كل من حولك."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/111.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">بشمهندس / ابراهيم صلاح</h3>
+                                <p class="leader-position">نائب منسق مركز طلخا</p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يساهم في دعم المنسق ومتابعة أعمال اللجان لتحقيق الانسجام في الأداء وضمان استمرار العمل بسلاسة وتنظيم.</p>
+                                <p class="leader-quote">"القائد الناجح هو من يُكمل الآخرين لا من يُنافسهم."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/12.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">ميس / رحمة حسين</h3>
+                                <p class="leader-position">أمبنة لجنة الموارد البشرية</p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يشرف على تطوير الأعضاء ومتابعة أدائهم واكتشاف مهاراتهم لضمان بيئة عمل محفزة ومنظمة.</p>
+                                <p class="leader-quote">"الاستثمار الحقيقي هو في الناس… فهم من يصنعون النجاح."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/talkha/13.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">ميس / مريم عمر</h3>
+                                <p class="leader-position">نائب الموارد البشرية</p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يساعد في تقييم الأعضاء وتوزيعهم على اللجان المناسبة، ويعمل على تعزيز روح الانتماء بين الفريق.</p>
+                                <p class="leader-quote">"القوة الحقيقية لأي فريق تبدأ من تنوع أفراده وتعاونهم."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/4.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">ميس / دعاء عبده</h3>
+                                <p class="leader-position">نائب الموارد البشرية </p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">"القوة الحقيقية لأي فريق تبدأ من تنوع أفراده وتعاونهم."</p>
+                                <p class="leader-quote">"القوة الحقيقية لأي فريق تبدأ من تنوع أفراده وتعاونهم."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/11.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">مستر / اسلام المهدي</h3>
+                                <p class="leader-position">أمين لجنة التنظيم</p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يعمل على إدارة وتنظيم الفعاليات والأنشطة داخل المركز، ويحرص على أن تسير كل التفاصيل بدقة وانضباط.</p>
+                                <p class="leader-quote">"التنظيم الجيد هو أساس النجاح في أي مشروع"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/6.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">مستر / محمود عبدالحسيب</h3>
+                                <p class="leader-position">نائب لجنة التنظيم</p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يساعد في تخطيط وتنفيذ المهام التنظيمية، ويتأكد من تنسيق الجهود بين الفريق لضمان سير العمل بكفاءة.</p>
+                                <p class="leader-quote">"العمل بروح الفريق يجعل أي مهمة أكثر سلاسة ونجاحًا."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/14.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">مستر / السيد سامي</h3>
+                                <p class="leader-position">نائب لجنة التنظيم </p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يساعد في تخطيط وتنفيذ المهام التنظيمية، ويتأكد من تنسيق الجهود بين الفريق لضمان سير العمل بكفاءة.</p>
+                                <p class="leader-quote">"العمل بروح الفريق يجعل أي مهمة أكثر سلاسة ونجاحًا."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/5.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">ميس / رويدا احمد</h3>
+                                <p class="leader-position">امين لجنة الميديا</p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يشرف على المحتوى الإعلامي والتغطية البصرية لأنشطة الكيان، ليعكس الصورة الاحترافية التي تليق به.</p>
+                                <p class="leader-quote">"الصورة الجيدة لا تلتقط فقط… بل تُحكى بروح فريق مبدع."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/15.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">ميس / شهد احمد</h3>
+                                <p class="leader-position">نائب لجنة الميديا</p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يساعد في إعداد المواد الإعلامية ومتابعة النشر والتصميم، ويحرص على إبراز هوية الكيان بأفضل شكل.</p>
+                                <p class="leader-quote">"كل تفصيلة صغيرة يمكن أن تصنع تأثيرًا كبيرًا."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/9.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">ميس / ياسمين نزية</h3>
+                                <p class="leader-position">امين لجنة العلاقات العامة</p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يقود العلاقات الخارجية ويسعى لبناء جسور التواصل مع الجهات المختلفة لتعزيز حضور الكيان وتأثيره المجتمعي.</p>
+                                <p class="leader-quote">"العلاقات تبنى على الاحترام والثقة قبل أي إنجاز."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/7.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">مستر / أحمد شبل</h3>
+                                <p class="leader-position">نائب لجنة العلاقات العامة</p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يدعم في إدارة التواصل وتنظيم اللقاءات والفعاليات الخارجية، ويساهم في توسيع شبكة علاقات الكيان.</p>
+                                <p class="leader-quote">"كل كلمة طيبة هي بداية لعلاقة ناجحة."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/16.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">مستر / ابراهيم بكر</h3>
+                                <p class="leader-position">نائب لجنة العلاقات العامة</p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يدعم في إدارة التواصل وتنظيم اللقاءات والفعاليات الخارجية، ويساهم في توسيع شبكة علاقات الكيان.</p>
+                                <p class="leader-quote">"كل كلمة طيبة هي بداية لعلاقة ناجحة."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                 <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/8.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">ميس / ندي طاهر</h3>
+                                <p class="leader-position">عضو هيئة مكتب</p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">يتولى تنسيق أعمال الكيان وتوثيق القرارات والاجتماعات، ويحرص على دقة المتابعة وسرعة الإنجاز لتحقيق الانسجام الإداري.</p>
+                                <p class="leader-quote">"التنظيم الجيد يصنع قيادة قوية، والإدارة الواعية تحفظ توازن الفريق."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="leader-card">
+                        <div class="leader-card-inner">
+                            <div class="leader-card-front">
+                                <img src="images/Talkha/3.jpg" alt="Leader" class="leader-photo">
+                                <h3 class="leader-name">مستر / أحمد علي</h3>
+                                <p class="leader-position">عضو هيئة مكتب </p>
+                                <div class="leader-social">
+                                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                                </div>
+                            </div>
+                            <div class="leader-card-back">
+                                <p class="leader-bio">تساند المنسق في إدارة وتنفيذ الخطط، وتتابع سير العمل داخل اللجان، وتمثل حلقة الوصل بين المنسق وأعضاء الفريق لضمان التنسيق الكامل.</p>
+                                <p class="leader-quote">"التنظيم الجيد يصنع قيادة قوية، والإدارة الواعية تحفظ توازن الفريق."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="gallery-title-wrapper" data-aos="fade-down">
+                <h2 class="gallery-floating-title">
+                    معرض الصور
+                </h2>
+                <p class="gallery-subtitle">
+                    تعرف على أبرز فعاليات وأنشطة مركز طلخا
+                </p>
+            </div>
+
+            <div class="gallery-filter mb-4" data-aos="fade-up" data-aos-delay="200">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="events">الفعاليات</button>
+                <button class="filter-btn" data-filter="trainings">التدريبات</button>
+                <button class="filter-btn" data-filter="meetings">الاجتماعات</button>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item" data-category="events" data-aos="fade-up" data-aos-delay="200">
+                    <img src="images/Talkha/h.jpg" alt="Event" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">الفعاليات</span>
+                        <h4 class="gallery-title">اجتماع لجنة التنظيم بالأستاد</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="events" data-aos="fade-up" data-aos-delay="300">
+                    <img src="images/Talkha/d.jpg" alt="Event" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">الاجتماعات</span>
+                        <h4 class="gallery-title">عرض افكار موقع الكيان</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="events" data-aos="fade-up" data-aos-delay="400">
+                    <img src="images/Talkha/f.jpg" alt="Event" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">الفعاليات</span>
+                        <h4 class="gallery-title">سيشن الأمن السيبراني</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="events" data-aos="fade-up" data-aos-delay="500">
+                    <img src="images/Talkha/12.jpg" alt="Event" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">الاجتماعات</span>
+                        <h4 class="gallery-title">اجتماع تنظيمي للمركز</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="trainings" data-aos="fade-up" data-aos-delay="200">
+                    <img src="images/Talkha/aa.jpg" alt="Training" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">التدريبات</span>
+                        <h4 class="gallery-title">ورشة الامن السيبراني</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="trainings" data-aos="fade-up" data-aos-delay="300">
+                    <img src="images/Talkha/bb.jpg" alt="Training" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">التدريبات</span>
+                        <h4 class="gallery-title">عرض هجمات الامن السيبراني</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="trainings" data-aos="fade-up" data-aos-delay="400">
+                    <img src="images/Talkha/dd.jpg" alt="Training" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">التدريبات</span>
+                        <h4 class="gallery-title"> سيشن الامن السيبراني</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="trainings" data-aos="fade-up" data-aos-delay="500">
+                    <img src="images/Talkha/zz.jpg" alt="Training" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">ميتنج مع نائب المنسق</span>
+                        <h4 class="gallery-title">ميتنج التنظيم مع الموارد</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="meetings" data-aos="fade-up" data-aos-delay="200">
+                    <img src="images/Talkha/a.jpg" alt="Meeting" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">فعالية الذكاء الاصطناعي</span>
+                        <h4 class="gallery-title">بوجود مايكل هاش رئيس تنفيذي في امريكا لل AI </h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="meetings" data-aos="fade-up" data-aos-delay="300">
+                    <img src="images/Talkha/a1.jpg" alt="Meeting" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">من تدريب الامن السيبراني</span>
+                        <h4 class="gallery-title">تكريم البشمهندس أحمد منصور</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="meetings" data-aos="fade-up" data-aos-delay="400">
+                    <img src="images/Talkha/b.jpg" alt="Meeting" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">الاجتماعات</span>
+                        <h4 class="gallery-title">اجتماع أعضاء لجنة التنظيم والموارد</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="meetings" data-aos="fade-up" data-aos-delay="500">
+                    <img src="images/Talkha/e.jpg" alt="Meeting" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">فعاليات</span>
+                        <h4 class="gallery-title">من فعالية الامن السيبراني</h4>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="meetings" data-aos="fade-up" data-aos-delay="200">
+                    <img src="images/Talkha/xx.jpg" alt="Meeting" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">التدريبات</span>
+                        <h4 class="gallery-title">توثيق تدريب الفرونت اند</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="meetings" data-aos="fade-up" data-aos-delay="300">
+                    <img src="images/Talkha/nn.jpg" alt="Meeting" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">من تدريب الفرونت اند</span>
+                        <h4 class="gallery-title">شرح لغةال  HTML</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="meetings" data-aos="fade-up" data-aos-delay="400">
+                    <img src="images/Talkha/nc.jpg" alt="Meeting" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">الفعاليات</span>
+                        <h4 class="gallery-title">فعالية مع المحافظ في مبني المحافظه</h4>
+                    </div>
+                </div>
+                
+                <div class="gallery-item" data-category="meetings" data-aos="fade-up" data-aos-delay="500">
+                    <img src="images/Talkha/mn.jpg" alt="Meeting" class="gallery-img">
+                    <div class="gallery-overlay">
+                        <span class="gallery-category">حملات</span>
+                        <h4 class="gallery-title">من حملة نظافة محافظتنا</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Courses Section -->
+    <section id="courses" class="courses-section">
+        <div class="container">
+            <div class="animated-title-wrapper" data-aos="fade-down">
+                <h2 class="floating-title">
+                    الكورسات المتاحة
+                </h2>
+                <p class="about-content" style="text-align: center; margin-top: 20px; font-size: 1.4rem;">
+                    برامج تدريبية متخصصة لتنمية مهارات الشباب في مختلف المجالات
+                </p>
+            </div>
+            <div class="row">
+                <!-- Frontend Development Card -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <i class="fas fa-brain course-icon"></i>
+                            <h3 class="course-title">🖥️ Frontend Development</h3>
+                        </div>
+                        <div class="course-body">
+                            <p class="course-description">تعلم أساسيات تصميم واجهات المواقع باستخدام HTML, CSS, JavaScript، مع التركيز على إنشاء صفحات تفاعلية وتجربة مستخدم ممتازة.</p>
+                            <div class="course-details">
+                                <div class="course-detail">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>يبدأ في: 15 اغسطس 2025</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>المدة: 6 أسابيع</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>المدرب: المهندس - ابراهيم صلاح</span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-primary mt-3">الذهاب للكورس</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cybersecurity Card -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <i class="fas fa-shield-alt course-icon"></i>
+                            <h3 class="course-title">الأمن السيبراني</h3>
+                        </div>
+                        <div class="course-body">
+                            <p class="course-description">تعلم أساسيات الأمن السيبراني وكيفية حماية البيانات والأنظمة من الهجمات الإلكترونية، مع التركيز على أفضل الممارسات الأمنية.</p>
+                            <div class="course-details">
+                                <div class="course-detail">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>يبدأ في: 1 سبتمبر 2025</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>المدة: 8 أسابيع</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>المدرب: خبير الأمن - أحمد محمود</span>
+                                </div>
+                            </div>
+                            <a href="Course-Cybersecurity.html" class="btn btn-primary mt-3">الذهاب للكورس</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Time Management Card -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <i class="fas fa-clock course-icon"></i>
+                            <h3 class="course-title">إدارة الوقت</h3>
+                        </div>
+                        <div class="course-body">
+                            <p class="course-description">تعلم كيفية إدارة وقتك بشكل فعال، وتحديد الأولويات، والتخطيط للمهام، وتجنب المماطلة لزيادة الإنتاجية وتحقيق الأهداف.</p>
+                            <div class="course-details">
+                                <div class="course-detail">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>يبدأ في: 10 سبتمبر 2025</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>المدة: 4 أسابيع</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>المدرب: د. محمد عبدالرحمن</span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-primary mt-3">الذهاب للكورس</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphic Design Card -->
+                <div class="col-lg-3 col-md-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <i class="fas fa-palette course-icon"></i>
+                            <h3 class="course-title">التصميم الجرافيكي</h3>
+                        </div>
+                        <div class="course-body">
+                            <p class="course-description">تعلم أساسيات التصميم الجرافيكي باستخدام برامج Adobe المختلفة، مع التركيز على تصميم الشعارات والمواد التسويقية والإعلانية.</p>
+                            <div class="course-details">
+                                <div class="course-detail">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>يبدأ في: 20 سبتمبر 2025</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span>المدة: 6 أسابيع</span>
+                                </div>
+                                <div class="course-detail">
+                                    <i class="fas fa-user-tie"></i>
+                                    <span>المدرب: المصمم - ياسمين أحمد</span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-primary mt-3">الذهاب للكورس</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Statistics Section -->
+    <section id="statistics" class="statistics-section">
+        <div class="container">
+            <div class="animated-title-wrapper" data-aos="fade-down">
+                <h2 class="floating-title">
+                    إحصائيات المركز
+                </h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-2 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number">70+</div>
+                        <div class="stat-title">عضو نشط</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="stat-number">7</div>
+                        <div class="stat-title">لجان متخصصة</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="stat-number">22</div>
+                        <div class="stat-title">فعالية سنوية</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="500">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="stat-number">6+</div>
+                        <div class="stat-title">برنامج تدريبي</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="600">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="stat-number">90+</div>
+                        <div class="stat-title">متطوع</div>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 col-sm-6" data-aos="fade-up" data-aos-delay="700">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-number">4</div>
+                        <div class="stat-title">جوائز محلية</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Landmarks Section -->
+    <section id="landmarks" class="landmarks-section">
+        <div class="container">
+            <div class="animated-title-wrapper" data-aos="fade-down">
+                <h2 class="floating-title">
+                    معالم طلخا
+                </h2>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+                    <div class="landmark-card">
+                        <div class="landmark-img" style="background-image: url('https://i.postimg.cc/g0KZSSSN/mosq.jpg');">
+                            <div class="landmark-overlay">
+                                <h3 class="landmark-title">مسجد طلخا الكبير</h3>
+                            </div>
+                        </div>
+                        <div class="landmark-body">
+                            <p class="landmark-description">أحد أقدم المساجد في المدينة، يتميز بتصميمه المعماري الفريد ويعتبر منارة للعلم والدين في المنطقة.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+                    <div class="landmark-card">
+                        <div class="landmark-img" style="background-image: url('https://i.postimg.cc/sXN1qtps/Bridge.jpg');">
+                            <div class="landmark-overlay">
+                                <h3 class="landmark-title">كوبري سكة حديد طلخا </h3>
+                            </div>
+                        </div>
+                        <div class="landmark-body">
+                            <p class="landmark-description">يُنصح بزيارته للتصوير أو للتأمل في التاريخ العمراني للمدينة، خصوصاً لمن يحبّ المعالم القديمة والحدائق المحيطة أو المشي بجانبه</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="400">
+                    <div class="landmark-card">
+                        <div class="landmark-img" style="background-image: url('https://i.postimg.cc/284hLSQ1/garden.jpg');">
+                            <div class="landmark-overlay">
+                                <h3 class="landmark-title">حديقة النيل</h3>
+                            </div>
+                        </div>
+                        <div class="landmark-body">
+                            <p class="landmark-description">أجمل المساحات الخضراء في المدينة المطلة على نهر النيل، توفر مساحات للترفيه والاستجمام.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Join Us Section -->
+    <section id="join" class="join-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="join-form" data-aos="zoom-in">
+                        <h2 class="form-title">انضم إلينا</h2>
+                        <form id="joinForm">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="fullName" class="form-label">الاسم الكامل</label>
+                                        <input type="text" class="form-control" id="fullName" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="age" class="form-label">السن</label>
+                                        <input type="number" class="form-control" id="age" min="15" max="35" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label">رقم الهاتف أو واتساب</label>
+                                        <input type="tel" class="form-control" id="phone" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="education" class="form-label">المستوى التعليمي</label>
+                                        <select class="form-control" id="education" required>
+                                            <option value="" selected disabled>اختر المستوى التعليمي</option>
+                                            <option value="school">طالب مدرسة</option>
+                                            <option value="university">طالب جامعة</option>
+                                            <option value="graduate">خريج</option>
+                                            <option value="postgraduate">دراسات عليا</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="committee" class="form-label">اللجنة المطلوبة</label>
+                                        <select class="form-control" id="committee" required>
+                                            <option value="" selected disabled>اختر اللجنة</option>
+                                            <option value="hr">الموارد البشرية</option>
+                                            <option value="or">التنظيم</option>
+                                            <option value="pr">العلاقات العامة</option>
+                                            <option value="mc">الميديا</option>
+                                            <option value="cw">العمل المجتمعي</option>
+                                            <option value="ss">الخدمات الاجتماعية</option>
+                                            <option value="yd">تطوير كفاءة الشباب</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label for="interest" class="form-label">مجال الاهتمام في الكيان</label>
+                                        <select class="form-control" id="interest" required>
+                                            <option value="" selected disabled>اختر مجال الاهتمام</option>
+                                            <option value="time">إدارة الوقت</option>
+                                            <option value="courses">الكورسات المقدمة</option>
+                                            <option value="leadership">القيادة</option>
+                                            <option value="volunteering">العمل التطوعي</option>
+                                            <option value="training">التدريب</option>
+                                            <option value="events">الفعاليات</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="reason" class="form-label">سبب الانضمام</label>
+                                <textarea class="form-control" id="reason" rows="3" required></textarea>
+                            </div>
+                            <button type="submit" class="submit-btn">إرسال الطلب</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider"></div>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="contact-title-wrapper" data-aos="fade-down">
+                <h2 class="contact-floating-title">
+                    تواصل معنا
+                </h2>
+                <p class="contact-subtitle">
+                    يسعدنا تواصلكم معنا لأي استفسارات أو مقترحات
+                </p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <div class="contact-info">
+                        <h3 class="contact-title">معلومات التواصل</h3>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-map-marker-alt contact-icon"></i>
+                            <div class="contact-text">
+                                <h4>العنوان</h4>
+                                <p>مركز طلخا - محافظة الدقهلية</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-user-tie contact-icon"></i>
+                            <div class="contact-text">
+                                <h4>القائد عماد عبدالله - منسق المركز</h4>
+                                <p>+20 10 11223344</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-user contact-icon"></i>
+                            <div class="contact-text">
+                                <h4>القائدة منى حسن - نائب المنسق</h4>
+                                <p>+20 10 55667788</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-detail">
+                            <i class="fas fa-code contact-icon"></i>
+                            <div class="contact-text">
+                                <h4>مطور الموقع / إبراهيم صلاح</h4>
+                                <p>01112472715</p>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="#" class="social-link" target="_blank">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link">
+                                <i class="fab fa-tiktok"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13673.134996250683!2d31.37399617539062!3d31.056966399999994!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f79dd4c3f4d3f1%3A0x7d9b9a7a9a9a9a9a!2z2KfZhNix2YrYqCDYp9mE2KfZhNmK2Kkg2KfZhNix2YrYqCDYp9mE2KfZhNmK2Kk!5e0!3m2!1sar!2seg!4v1620000000000!5m2!1sar!2seg" width="100%" height="450" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <img src="https://i.supaimg.com/29ffa12d-3bc4-4b8a-ab26-603ffb2cb97c.png" alt="Kayan Shabab Bahary Logo" class="footer-logo">
+                    <p class="footer-about">مركز طلخا هو القلب النابض لكيان شباب بحري في محافظة الدقهلية. نحن مجموعة من الشباب الطموح الذي يعمل على تمكين أبناء المدينة وتنمية مهاراتهم القيادية والإبداعية.</p>
+                    <div class="footer-social">
+                        <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h3>روابط سريعة</h3>
+                        <ul>
+                            <li><a href="#home">الرئيسية</a></li>
+                            <li><a href="#about">من نحن</a></li>
+                            <li><a href="#leaders">قادة المركز</a></li>
+                            <li><a href="#statistics">إحصائيات المركز</a></li>
+                            <li><a href="#landmarks">معالم طلخا</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <div class="footer-links">
+                        <h3>المزيد</h3>
+                        <ul>
+                            <li><a href="#gallery">المعرض</a></li>
+                            <li><a href="#courses">الكورسات</a></li>
+                            <li><a href="#join">انضم إلينا</a></li>
+                            <li><a href="#contact">تواصل معنا</a></li>
+                            <li><a href="#">الموقع الرئيسي</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-links">
+                        <h3>اشترك في نشرتنا</h3>
+                        <p>اشترك في نشرتنا البريدية ليصلك كل جديد عن فعالياتنا وبرامجنا.</p>
+                        <form class="mt-3" id="subscribeForm">
+                            <div class="input-group mb-3">
+                                <input type="email" class="form-control" placeholder="بريدك الإلكتروني" aria-label="Email" aria-describedby="button-addon2" style="height: 50px;" required>
+                                <button class="btn btn-outline-light" type="submit" id="button-addon2" style="height: 50px;">اشترك</button>
+                            </div>
+                        </form>
+                        <div class="footer-links mt-3">
+                            <h3>لجان المركز</h3>
+                            <ul>
+                                <li><a href="#">الموارد البشرية</a></li>
+                                <li><a href="#">التنظيم</a></li>
+                                <li><a href="#">العلاقات العامة</a></li>
+                                <li><a href="#">الميديا</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 مركز طلخا - كيان شباب بحري | Kayan Shabab Bahary – Talkha Center. جميع الحقوق محفوظة.</p>
+                <p>صمم بواسطة: فريق كيان شباب بحري</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="successModalLabel">تم بنجاح!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="fas fa-check-circle text-success mb-3" style="font-size: 3rem;"></i>
+                    <h4 class="mb-3">تم إستلام طلبك بنجاح!</h4>
+                    <p>سيتم التواصل معك قريبًا من قبل فريق مركز طلخا.</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">حسنًا</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscription Success Modal -->
+    <div class="modal fade" id="subscriptionModal" tabindex="-1" aria-labelledby="subscriptionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="subscriptionModalLabel">تم الاشتراك بنجاح!</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center py-4">
+                    <i class="fas fa-envelope text-primary mb-3" style="font-size: 3rem;"></i>
+                    <h4 class="mb-3">شكرًا لاشتراكك!</h4>
+                    <p>سيصلك كل جديد عن فعالياتنا وبرامجنا على بريدك الإلكتروني.</p>
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">حسنًا</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Initialize AOS Animation
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+
+        // Typing Animation
+        const texts = [
+            "مدينة العلم والعلماء وقلب النشاط الشبابي في الدقهلية",
+            "معًا نصنع التغيير ونبني المجتمع",
+            "شباب طلخا طموح.. مستقبل واعد",
+            "تمكين الشباب.. بناء الوطن"
+        ];
+        
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typingSpeed = 100;
+        const deletingSpeed = 50;
+        const pauseTime = 2000;
+        
+        function typeText() {
+            const currentText = texts[textIndex];
+            const typingElement = document.getElementById('typing-text');
+            
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+            
+            if (!isDeleting && charIndex === currentText.length) {
+                setTimeout(() => isDeleting = true, pauseTime);
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % texts.length;
+            }
+            
+            const speed = isDeleting ? deletingSpeed : typingSpeed;
+            setTimeout(typeText, speed);
+        }
+        
+        // Start typing animation
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(typeText, 1000);
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.querySelector('.scroll-top');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Quote Section Animation on Scroll
+        const quoteSection = document.getElementById('quote-section');
+        
+        function checkQuoteVisibility() {
+            const quotePosition = quoteSection.getBoundingClientRect();
+            const windowHeight = window.innerHeight;
+            
+            if (quotePosition.top < windowHeight * 0.8 && quotePosition.bottom > 0) {
+                quoteSection.classList.add('visible');
+            }
+        }
+        
+        window.addEventListener('scroll', checkQuoteVisibility);
+        window.addEventListener('resize', checkQuoteVisibility);
+        window.addEventListener('load', checkQuoteVisibility);
+
+        // Gallery Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterBtns.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Join Form Submission
+        const joinForm = document.getElementById('joinForm');
+        const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+        
+        joinForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Here you would typically send the form data to a server
+            // For demo purposes, we'll just show the success modal
+            successModal.show();
+            
+            // Reset the form
+            joinForm.reset();
+        });
+
+        // Particles.js Configuration
+        particlesJS('particles-js', {
+            "particles": {
+                "number": {
+                    "value": 80,
+                    "density": {
+                        "enable": true,
+                        "value_area": 800
+                    }
+                },
+                "color": {
+                    "value": "#ffffff"
+                },
+                "shape": {
+                    "type": "circle",
+                    "stroke": {
+                        "width": 0,
+                        "color": "#000000"
+                    },
+                    "polygon": {
+                        "nb_sides": 5
+                    }
+                },
+                "opacity": {
+                    "value": 0.5,
+                    "random": false,
+                    "anim": {
+                        "enable": false,
+                        "speed": 1,
+                        "opacity_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "size": {
+                    "value": 3,
+                    "random": true,
+                    "anim": {
+                        "enable": false,
+                        "speed": 40,
+                        "size_min": 0.1,
+                        "sync": false
+                    }
+                },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#ffffff",
+                    "opacity": 0.4,
+                    "width": 1
+                },
+                "move": {
+                    "enable": true,
+                    "speed": 2,
+                    "direction": "none",
+                    "random": false,
+                    "straight": false,
+                    "out_mode": "out",
+                    "bounce": false,
+                    "attract": {
+                        "enable": false,
+                        "rotateX": 600,
+                        "rotateY": 1200
+                    }
+                }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": {
+                        "enable": true,
+                        "mode": "grab"
+                    },
+                    "onclick": {
+                        "enable": true,
+                        "mode": "push"
+                    },
+                    "resize": true
+                },
+                "modes": {
+                    "grab": {
+                        "distance": 140,
+                        "line_linked": {
+                            "opacity": 1
+                        }
+                    },
+                    "bubble": {
+                        "distance": 400,
+                        "size": 40,
+                        "duration": 2,
+                        "opacity": 8,
+                        "speed": 3
+                    },
+                    "repulse": {
+                        "distance": 200,
+                        "duration": 0.4
+                    },
+                    "push": {
+                        "particles_nb": 4
+                    },
+                    "remove": {
+                        "particles_nb": 2
+                    }
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
